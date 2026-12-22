@@ -16,6 +16,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $tituloCompleto }}</title>
+    <link rel="icon" type="image/x-icon" href="/images/logo_laccrim.svg">
     <meta name="description" content="{{ $descricaoPagina }}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
