@@ -36,8 +36,8 @@ class CriacaoUsuario extends Mailable
     public function content(): Content
     {
         return new Content(
-            // view: 'view.name',
-            text: 'teste de email de criar usuário',
+            view: 'mail.cria-usuario-email',
+            // text: 'teste de email de criar usuário',
             with: [
                 'userName' => $this->userName,
                 'userCreationLink' => $this->userCreationLink,
