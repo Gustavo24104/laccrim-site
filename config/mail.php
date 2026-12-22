@@ -15,6 +15,7 @@ return [
     */
 
     'default' => env('MAIL_MAILER', 'log'),
+    'from' => [ env('MAIL_FROM_ADDRESS', 'nao-responda@laccrim.com'), ],
 
     /*
     |--------------------------------------------------------------------------
