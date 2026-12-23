@@ -24,6 +24,8 @@ class CriarUsuarioService
      */
     public function handle(array $dados): User
     {
+
+
         $senhaInicial = Str::password(12, symbols: false);
 
         $usuario = $this->usuarios->criarComPerfil([

@@ -47,7 +47,7 @@ Route::get('/primeiro-acesso', [PrimeiroAcessoController::class, 'edit'])->name(
 Route::put('/primeiro-acesso', [PrimeiroAcessoController::class, 'update'])->name('primeiro-acesso.update');
 
 Route::middleware('can:'.PermissaoPortal::CriarUsuarios->value)->group(function () {
-    Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+    Route::post('/usuarios/criar', [UsuarioController::class, 'testeRota'])->name('usuarios.store');
     Route::get('/usuarios/criar', [UsuarioController::class, 'create'])->name('usuarios.create');
 });
 

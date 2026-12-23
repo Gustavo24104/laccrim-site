@@ -26,7 +26,7 @@ class CriacaoUsuario extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'LACCRIM/UFU',
+            subject: 'Convite para criar usuário LACCRIM/UFU',
         );
     }
 
