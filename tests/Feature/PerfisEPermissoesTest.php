@@ -41,22 +41,40 @@ test('cada perfil recebe apenas as permissões previstas', function (PerfilAcess
             ->toBe(in_array($permissao, $permitidas, true), "{$perfil->value} → {$permissao->value}");
     }
 })->with([
-    'administrador do sistema não edita nem aprova o site' => [PerfilAcesso::AdministradorSistema, [
+    'administrador do sistema' => [PerfilAcesso::AdministradorSistema, [
         PermissaoPortal::AcessarPortal, PermissaoPortal::CriarUsuarios, PermissaoPortal::ConfigurarSistema,
+        PermissaoPortal::AuditoriaVer,
     ]],
-    'presidência cria contas, altera cargos, edita, aprova e envia avisos' => [PerfilAcesso::Presidencia, [
+    'presidência' => [PerfilAcesso::Presidencia, [
         PermissaoPortal::AcessarPortal, PermissaoPortal::CriarUsuarios, PermissaoPortal::AlterarCargos,
         PermissaoPortal::EditarSite, PermissaoPortal::AprovarSite, PermissaoPortal::EnviarAvisos,
+        PermissaoPortal::PublicacoesCriar, PermissaoPortal::PublicacoesAprovar, PermissaoPortal::EventosGerenciar,
+        PermissaoPortal::InscritosVer, PermissaoPortal::InscritosExportar, PermissaoPortal::ProtocolosTriar,
+        PermissaoPortal::ProtocolosTratar, PermissaoPortal::TarefasGerenciar, PermissaoPortal::PropostasGerenciar,
+        PermissaoPortal::FrequenciaGerenciar, PermissaoPortal::CertificadosEmitir, PermissaoPortal::AuditoriaVer,
+        PermissaoPortal::SistemaConsultar,
     ]],
-    'vice-presidência edita, aprova e envia avisos' => [PerfilAcesso::VicePresidencia, [
+    'vice-presidência' => [PerfilAcesso::VicePresidencia, [
         PermissaoPortal::AcessarPortal, PermissaoPortal::EditarSite, PermissaoPortal::AprovarSite,
-        PermissaoPortal::EnviarAvisos,
+        PermissaoPortal::EnviarAvisos, PermissaoPortal::PublicacoesCriar, PermissaoPortal::PublicacoesAprovar,
+        PermissaoPortal::EventosGerenciar, PermissaoPortal::InscritosVer, PermissaoPortal::InscritosExportar,
+        PermissaoPortal::ProtocolosConsultar, PermissaoPortal::ProtocolosTratar, PermissaoPortal::TarefasGerenciar,
+        PermissaoPortal::PropostasGerenciar, PermissaoPortal::FrequenciaGerenciar, PermissaoPortal::CertificadosEmitir,
+        PermissaoPortal::UsuariosConsultar, PermissaoPortal::AuditoriaConsultar,
     ]],
-    'diretor de comunicação só edita' => [PerfilAcesso::DiretoriaComunicacao, [
-        PermissaoPortal::AcessarPortal, PermissaoPortal::EditarSite,
+    'diretor de comunicação' => [PerfilAcesso::DiretoriaComunicacao, [
+        PermissaoPortal::AcessarPortal, PermissaoPortal::EditarSite, PermissaoPortal::PublicacoesCriar,
+        PermissaoPortal::EventosPropor, PermissaoPortal::InscritosVer, PermissaoPortal::ProtocolosTratar,
+        PermissaoPortal::TarefasGerenciar, PermissaoPortal::PropostasGerenciar, PermissaoPortal::FrequenciaConsultar,
     ]],
-    'ligante só acessa o portal' => [PerfilAcesso::Ligante, [PermissaoPortal::AcessarPortal]],
-    'consulta só acessa o portal' => [PerfilAcesso::Consulta, [PermissaoPortal::AcessarPortal]],
+    'ligante' => [PerfilAcesso::Ligante, [
+        PermissaoPortal::AcessarPortal, PermissaoPortal::PublicacoesCriar, PermissaoPortal::EventosConsultar,
+        PermissaoPortal::TarefasGerenciar, PermissaoPortal::PropostasConsultar, PermissaoPortal::FrequenciaPropria,
+    ]],
+    'consulta' => [PerfilAcesso::Consulta, [
+        PermissaoPortal::AcessarPortal, PermissaoPortal::EventosConsultar, PermissaoPortal::PropostasConsultar,
+        PermissaoPortal::FrequenciaConsultar,
+    ]],
 ]);
 
 test('usuário com mais de um perfil soma as permissões', function () {

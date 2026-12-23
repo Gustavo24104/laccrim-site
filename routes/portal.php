@@ -9,6 +9,7 @@ use App\Http\Controllers\Portal\ConteudoController;
 use App\Http\Controllers\Portal\DashboardController;
 use App\Http\Controllers\Portal\DevolverConteudoController;
 use App\Http\Controllers\Portal\FotoPerfilController;
+use App\Http\Controllers\Portal\ModuloPortalController;
 use App\Http\Controllers\Portal\NotificacaoController;
 use App\Http\Controllers\Portal\PortalController;
 use App\Http\Controllers\Portal\PrimeiroAcessoController;
@@ -51,7 +52,26 @@ Route::middleware('can:'.PermissaoPortal::CriarUsuarios->value)->group(function 
     Route::get('/usuarios/criar', [UsuarioController::class, 'create'])->name('usuarios.create');
 });
 
-Route::middleware('can:'.PermissaoPortal::AlterarCargos->value)->group(function () {
-    Route::put('/usuarios/{usuario}/cargo', [CargoUsuarioController::class, 'update'])->name('usuarios.cargo.update');
-    Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
-});
+Route::put('/usuarios/{usuario}/cargo', [CargoUsuarioController::class, 'update'])->name('usuarios.cargo.update')->middleware('can:'.PermissaoPortal::AlterarCargos->value);
+Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('can:usuarios.listar');
+
+foreach ([
+    ['publicacoes', 'publicacoes.index', PermissaoPortal::PublicacoesCriar->value, 'Publicações', 'Notícias, editais e atas. Quem cria envia para aprovação; o site só mostra o que for aprovado e publicado.'],
+    ['publicacoes/aprovacao', 'publicacoes.aprovacao', PermissaoPortal::PublicacoesAprovar->value, 'Aprovar publicações', 'Fila do que foi proposto e ainda não foi publicado. A Vice-Presidência aprova quando a Presidência está ausente.'],
+    ['eventos', 'eventos.index', 'eventos.acessar', 'Eventos', 'Gestão, proposta ou consulta dos eventos da Liga, conforme o cargo.'],
+    ['inscritos', 'inscritos.index', PermissaoPortal::InscritosVer->value, 'Inscritos', 'Listas de inscritos. A exportação fica restrita a quem tem essa permissão e gera registro de auditoria.'],
+    ['protocolos', 'protocolos.index', 'protocolos.fila', 'Protocolos', 'Fila de protocolos recebidos. A Presidência tria e encaminha; a Vice-Presidência consulta.'],
+    ['protocolos/recebidos', 'protocolos.recebidos', PermissaoPortal::ProtocolosTratar->value, 'Protocolos recebidos', 'Protocolos encaminhados ao seu setor para parecer e resposta.'],
+    ['tarefas', 'tarefas.index', PermissaoPortal::TarefasGerenciar->value, 'Tarefas', 'Criação, atribuição e acompanhamento de tarefas e prazos.'],
+    ['propostas', 'propostas.index', 'propostas.acessar', 'Propostas semestrais', 'Propostas do semestre. Presidência e Vice-Presidência veem todas; os demais cargos, o próprio setor.'],
+    ['frequencia', 'frequencia.index', 'frequencia.acessar', 'Frequência', 'Lançamento, relatório ou o registro da própria presença, conforme o cargo.'],
+    ['certificados', 'certificados.index', PermissaoPortal::CertificadosEmitir->value, 'Certificados', 'Emissão de certificados com código de verificação pública.'],
+    ['auditoria', 'auditoria.index', 'auditoria.acessar', 'Auditoria', 'Registro de logins, mudanças de cargo, aprovações, protocolos e exportações.'],
+    ['sistema', 'sistema.index', 'sistema.acessar', 'Sistema', 'Configurações técnicas. O Administrador do Sistema altera; a Presidência consulta.'],
+] as [$caminho, $nome, $permissao, $titulo, $descricao]) {
+    Route::get('/'.$caminho, ModuloPortalController::class)
+        ->name($nome)
+        ->middleware('can:'.$permissao)
+        ->defaults('titulo', $titulo)
+        ->defaults('descricao', $descricao);
+}

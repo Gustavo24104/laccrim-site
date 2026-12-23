@@ -74,6 +74,18 @@ class AppServiceProvider extends ServiceProvider
             fn (User $usuario): bool => app(RegraAprovacaoConteudoService::class)->podeAprovar($usuario),
         );
 
+        Gate::define(
+            PermissaoPortal::PublicacoesAprovar->value,
+            fn (User $usuario): bool => app(RegraAprovacaoConteudoService::class)->podeAprovar($usuario, PermissaoPortal::PublicacoesAprovar),
+        );
+
+        foreach (PermissaoPortal::compostos() as $habilidade => $partes) {
+            Gate::define(
+                $habilidade,
+                fn (User $usuario): bool => collect($partes)->contains(fn (PermissaoPortal $parte): bool => $usuario->possuiPermissao($parte)),
+            );
+        }
+
         Route::bind('area', fn (string $chave): AreaConteudo => app(CatalogoAreasConteudo::class)->buscar($chave) ?? abort(404));
     }
 }
