@@ -17,9 +17,9 @@ class RegraAprovacaoConteudoService
 {
     public function __construct(private UsuarioRepository $usuarios) {}
 
-    public function podeAprovar(User $usuario): bool
+    public function podeAprovar(User $usuario, PermissaoPortal $permissao = PermissaoPortal::AprovarSite): bool
     {
-        if (! $usuario->possuiPermissao(PermissaoPortal::AprovarSite)) {
+        if (! $usuario->possuiPermissao($permissao)) {
             return false;
         }
 

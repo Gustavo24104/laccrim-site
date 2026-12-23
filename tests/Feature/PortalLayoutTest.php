@@ -44,7 +44,7 @@ test('o menu lateral mostra só o que o perfil pode acessar', function (PerfilAc
         $resposta->assertDontSee('href="'.route($rota).'"', false);
     }
 })->with([
-    'ligante' => [PerfilAcesso::Ligante, ['portal.dashboard', 'portal.configuracoes'], ['portal.usuarios.index', 'portal.usuarios.create']],
-    'administrador do sistema' => [PerfilAcesso::AdministradorSistema, ['portal.usuarios.create'], ['portal.usuarios.index']],
-    'presidência' => [PerfilAcesso::Presidencia, ['portal.usuarios.index', 'portal.usuarios.create'], []],
+    'ligante' => [PerfilAcesso::Ligante, ['portal.publicacoes.index', 'portal.eventos.index', 'portal.tarefas.index', 'portal.propostas.index', 'portal.frequencia.index'], ['portal.usuarios.index', 'portal.publicacoes.aprovacao', 'portal.protocolos.index', 'portal.certificados.index']],
+    'administrador do sistema' => [PerfilAcesso::AdministradorSistema, ['portal.usuarios.create', 'portal.auditoria.index', 'portal.sistema.index'], ['portal.usuarios.index', 'portal.publicacoes.index', 'portal.tarefas.index']],
+    'presidência' => [PerfilAcesso::Presidencia, ['portal.usuarios.index', 'portal.publicacoes.aprovacao', 'portal.protocolos.index', 'portal.auditoria.index'], []],
 ]);

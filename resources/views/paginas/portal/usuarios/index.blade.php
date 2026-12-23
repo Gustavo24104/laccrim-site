@@ -29,7 +29,7 @@
                         </td>
                         <td class="py-3 pr-4">{{ $usuario->id_ufu ?? '—' }}</td>
                         <td class="py-3">
-                            @if ($usuario->is(auth()->user()))
+                            @if ($usuario->is(auth()->user()) || auth()->user()->cannot(\App\Enums\PermissaoPortal::AlterarCargos->value))
                                 {{ $usuario->perfis->pluck('nome')->join(', ') ?: '—' }}
                             @else
                                 <form method="post" action="{{ route('portal.usuarios.cargo.update', $usuario) }}" class="flex items-center gap-2">
