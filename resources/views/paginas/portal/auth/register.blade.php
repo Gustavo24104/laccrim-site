@@ -23,6 +23,9 @@
                     <input type="name" id="name" name="name" required autofocus style="width: 100%; padding: 8px;">
                     </div>
 
+                    <x-ui.campo nome="data_nascimento" rotulo="Data de nascimento" tipo="date" required />
+                    <x-ui.campo nome="id_ufu" rotulo="ID UFU" required />
+
 
                     <div style="margin-bottom: 15px;">
                     <label for="password" style="display: block;">Senha</label>

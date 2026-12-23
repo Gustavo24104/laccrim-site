@@ -18,8 +18,8 @@ class EloquentUsuarioRepository implements UsuarioRepository
     {
         return DB::transaction(function () use ($dados, $perfil): User {
             $usuario = User::query()->create($dados);
+            // $usuario = User::create($dados);
             $usuario->perfis()->attach($perfil);
-
             return $usuario;
         });
     }

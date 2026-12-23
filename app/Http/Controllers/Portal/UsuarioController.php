@@ -24,8 +24,12 @@ class UsuarioController extends Controller
     {
         $usuario = $criarUsuario->handle($request->validated());
 
+
+        // tem que criar essa senha provisória ?
+        // nao acho nem que esse botao devia criar o usuario no BD, na vdd. So o convite
+        
         return redirect()->route('portal.usuarios.create')
-            ->with('status', "Conta de {$usuario->name} criada. A senha provisória foi enviada para {$usuario->email}.");
+            ->with('status', "Conta de {$usuario->name} criada. A senha provisória foi enviada para {$usuario->email}."); 
     }
 
     public function index(UsuarioRepository $usuarios, PerfilRepository $perfis): View
